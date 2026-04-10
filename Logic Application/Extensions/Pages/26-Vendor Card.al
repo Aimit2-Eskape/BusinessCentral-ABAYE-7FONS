@@ -18,23 +18,23 @@ pageextension 50007 "Vendor Card" extends "Vendor Card" //26
                 ToolTip = 'Specifies the value of the Agreed Place field.';
             }
         }
-        
-            addfirst("NAViNégoce : Statistics")
+
+        addfirst("NAViNégoce : Statistics")
+        {
+
+            field("Vendor Marked"; Rec."Vendor Marked")
             {
-              
-                field("Vendor Marked"; Rec."Vendor Marked")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Fournisseur sensible field.';
-                }
-               
-                field("Délai ETD -> ETA"; Rec."Délai ETD -> ETA")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Délai ETD -> ETA field.';
-                }
-            }       
-       
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Fournisseur sensible field.';
+            }
+
+            field("Délai ETD -> ETA"; Rec."Délai ETD -> ETA")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Délai ETD -> ETA field.';
+            }
+        }
+
     }
 
     actions
@@ -44,23 +44,23 @@ pageextension 50007 "Vendor Card" extends "Vendor Card" //26
             group("Cap Alliance")
             {
                 Caption = 'Cap Alliance';
-                action("Liste fichiers")
-                {
-                    Caption = 'Liste fichiers';
-                    ApplicationArea = All;
-                    Image = List;
-                    ToolTip = 'Executes the Liste fichiers action.';
-                    trigger OnAction()
-                    begin
-                        Rec.OpenFolder();
-                    end;
-                }
+                // action("Liste fichiers")
+                // {
+                //     Caption = 'Liste fichiers';
+                //     ApplicationArea = All;
+                //     Image = List;
+                //     ToolTip = 'Executes the Liste fichiers action.';
+                //     trigger OnAction()
+                //     begin
+                //         //TODO  Rec.OpenFolder();
+                //     end;
+                // }
                 action("Ca Direct Client")
                 {
                     Caption = 'Ca Direct Client';
                     RunObject = page "Mini Sales Invoice 2 Subform";
-                    RunPageView = sorting("Document Type", "Sell-to Customer No.", "Document No.", "Line No.") order(ascending);
-                    RunPageLink = "Document No." = field("No.");
+                                    RunPageView = sorting("Document Type", "Sell-to Customer No.", "Document No.", "Line No.") order(ascending);
+                                    RunPageLink = "Document No." = field("No.");
                     Promoted = true;
                     Image = Sales;
                     PromotedCategory = Process;
