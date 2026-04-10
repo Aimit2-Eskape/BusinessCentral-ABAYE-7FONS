@@ -1,0 +1,18 @@
+{
+    "CRS.FileNamePattern": "<ObjectNameShort>.al",
+    "CRS.FileNamePatternExtensions": "<BaseId>-<ObjectNameShort>.al",
+    "CRS.FileNamePatternPageCustomizations": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
+    "al.assemblyProbingPaths": [
+        "./.netpackages",
+        "C:/WINDOWS/assembly",
+        "C:\\Windows\\Microsoft.NET\\assembly\\"
+    ],
+    "al.enableCodeAnalysis": true,
+
+    "al.ruleSetPath": "alrules.json",
+    "linterCop.autoDownload": true,
+    "alOutline.appAreaMode": "addToAllControls",
+    "editor.codeActionsOnSave": {
+    },
+    "xliffSync.baseFile": "ABBAYEExtension.g.xlf"
+}

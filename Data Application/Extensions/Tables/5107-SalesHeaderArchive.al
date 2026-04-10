@@ -1,0 +1,222 @@
+tableextension 50116 "Sales Header Archive" extends "Sales Header Archive" //5107
+{
+    fields
+    {
+        field(50000; "Afficher Texte Centrale"; Boolean)
+        {
+            Description = 'ANI Le 07-11-201 => SAVEBAG';
+            Caption = 'Afficher Texte Centrale';
+        }
+        field(50001; "Date départ"; Date)
+        {
+            Description = 'ANI Le 28-11-2014 => SAVEBAG';
+            Caption = 'Date départ';
+        }
+        field(50009; "Canal Création VPC"; Option)
+        {
+            Description = 'AD Le 17-07-2015 => 7FONS';
+            OptionMembers = Manuel,LAD,Web;
+            Caption = 'Canal Création VPC';
+        }
+        field(50010; "Nature Commande"; Option)
+        {
+            Description = 'AD Le 19-06-2015 => 7FONS';
+            OptionMembers = "V.P.C.","Détaillant",Export;
+            Caption = 'Nature Commande';
+        }
+        field(50012; "Facture Dans le Colis"; Boolean)
+        {
+            Description = 'AD Le 19-06-2015 => 7FONS';
+            Caption = 'Facture Dans le Colis';
+        }
+        field(50014; Particule; Code[10])
+        {
+            Description = 'AD Le 12-05-2015 => 7FONS';
+            Editable = false;
+            TableRelation = "VN Generals Parameters".Code where(Type = const('CLI_PARTICULE'));
+            Caption = 'Particule';
+        }
+        field(50015; "Nom Personne"; Text[30])
+        {
+            Description = 'AD Le 06-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Nom Personne';
+        }
+        field(50016; "Prénom Personne"; Text[30])
+        {
+            Description = 'AD Le 06-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Prénom Personne';
+        }
+        field(50019; "Solde Précédent"; Decimal)
+        {
+            Description = 'FB LE 01-07-2015 => 7FONS';
+            Caption = 'Solde Précédent';
+        }
+        field(50020; "Montant paiement"; Decimal)
+        {
+            Description = 'FB LE 01-07-2015 => 7FONS';
+            Caption = 'Montant paiement';
+        }
+        field(50021; "Format Etiquette Expédition"; Code[10])
+        {
+            Description = 'AD Le 05-01-2014 => SAVEBAG';
+            Editable = false;
+            TableRelation = "VN Generals Parameters".Code where(Type = const('ETQ_EXP'));
+            Caption = 'Format Etiquette Expédition';
+        }
+        field(50022; "E-Mail"; Text[50])
+        {
+            Description = 'ANI Le 07-04-2016 : FE20160316';
+            Caption = 'E-Mail';
+        }
+        field(50030; "Contient Article fromage"; Boolean)
+        {
+            CalcFormula = exist("Sales Line Archive" where("Document Type" = field("Document Type"),
+                                                            "Document No." = field("No."),
+                                                            Type = const(Item),
+                                                            "Type Produit" = const(Fromage)
+                                                            ));
+            Description = 'AD Le 19-06-2015 => 7FONS';
+            FieldClass = FlowField;
+            Caption = 'Contient Article fromage';
+            Editable = false;
+        }
+        field(50035; "--- LAD ---"; Integer)
+        {
+            Description = 'AD Le 28-07-2015 => 7FON -> DONNEES LAD';
+            Enabled = false;
+            Caption = '--- LAD ---';
+        }
+        field(50036; "Lot Intégration LAD"; Code[20])
+        {
+            Description = 'AD Le 19-06-2015 => 7FONS';
+            TableRelation = "Lot VPC";
+            Caption = 'Lot Intégration LAD';
+        }
+        field(50040; "Mt Avant Port LAD"; Decimal)
+        {
+            Description = 'AD Le 07-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Mt Avant Port LAD';
+        }
+        field(50041; "Mt Port LAD"; Decimal)
+        {
+            Description = 'AD Le 07-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Mt Port LAD';
+        }
+        field(50042; "Mt A Payer LAD"; Decimal)
+        {
+            Description = 'AD Le 07-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Mt A Payer LAD';
+        }
+        field(50045; "Date Numérisation LAD"; Date)
+        {
+            Description = 'AD Le 07-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Date Numérisation LAD';
+        }
+        field(50046; "Adresse Stockage Fichier LAD"; Text[30])
+        {
+            Description = 'AD Le 07-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Adresse Stockage Fichier LAD';
+        }
+        field(50047; "Nom Fichier LAD"; Text[70])
+        {
+            Description = 'AD Le 07-07-2015 => 7FONS';
+            Editable = false;
+            Caption = 'Nom Fichier LAD';
+        }
+        field(50059; "--- FIN LAD ---"; Integer)
+        {
+            Description = 'AD Le 28-07-2015 => 7FON -> DONNEES LAD';
+            Enabled = false;
+            Caption = '--- FIN LAD ---';
+        }
+        field(50060; "Lot Validation VPC"; Code[20])
+        {
+            Description = 'AD Le 27-07-2015';
+            TableRelation = "Lot VPC"."No Lot" where("Type Lot" = const(Validation));
+            Caption = 'Lot Validation VPC';
+        }
+        field(50062; "Vérification VPC OK"; Boolean)
+        {
+            Description = 'AD Le 21-10-2015';
+            Caption = 'Vérification VPC OK';
+        }
+        field(50063; "Rang Impression"; Integer)
+        {
+            Description = 'AD Le 21-10-2015 => 7FONS';
+            Caption = 'Rang Impression';
+        }
+        field(50064; "Forcer Rang Debut Impression"; Boolean)
+        {
+            Description = 'AD Le 21-10-2015 => 7FONS';
+            Caption = 'Forcer Rang Debut Impression';
+        }
+        field(50065; "Date Vérification VPC"; Date)
+        {
+            Description = 'AD Le 21-03-2016';
+            Editable = false;
+            Caption = 'Date Vérification VPC';
+        }
+        field(50066; "Heure Vérification VPC"; Time)
+        {
+            Description = 'AD Le 21-03-2016';
+            Editable = false;
+            Caption = 'Heure Vérification VPC';
+        }
+        field(50067; "Utilisateur Vérification VPC"; Code[50])
+        {
+            Description = 'AD Le 21-03-2016';
+            Editable = false;
+            Caption = 'Utilisateur Vérification VPC';
+        }
+        field(50068; "Date PDF Print"; Date)
+        {
+            Caption = 'Date Impression PDF';
+            Description = 'ANI Le 24-03-2016 : FE20160316';
+            Enabled = false;
+        }
+        field(50069; "Ref Cde Prestashop"; Text[30])
+        {
+            Description = 'FBO le 09-06-2017 : FE20170503';
+            Caption = 'Ref Cde Prestashop';
+        }
+        field(50780; "--- WEB ---"; Integer)
+        {
+            Description = 'AD Le 28-07-2015 => 7FON -> DONNEES WEB';
+            Enabled = false;
+            Caption = '--- WEB ---';
+        }
+        field(50782; Id_card; Text[30])
+        {
+            Description = 'PRESTASHOP';
+            Editable = false;
+            Caption = 'Id_card';
+        }
+        field(50783; "Code point relai"; Code[20])
+        {
+            Description = 'PRESTASHOP';
+            Editable = false;
+            Caption = 'Code point relai';
+        }
+        field(50784; "Id Prestashop"; Integer)
+        {
+            Description = 'PRESTASHOP';
+            Editable = false;
+            Caption = 'Id Prestashop';
+        }
+        field(50799; "--- FIN WEB ---"; Integer)
+        {
+            Description = 'AD Le 28-07-2015 => 7FON -> DONNEES WEB';
+            Enabled = false;
+            Caption = '--- FIN WEB ---';
+        }
+
+    }
+}
+

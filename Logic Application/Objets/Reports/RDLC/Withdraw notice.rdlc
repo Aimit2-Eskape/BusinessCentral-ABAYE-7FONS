@@ -1,0 +1,379 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="LabelDateCompta">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>LabelDateCompta</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>LabelDateCompta</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="LabelCustomer_No_">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>LabelCustomer_No_</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>LabelCustomer_No_</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="LogoSoc">
+          <DataField>LogoSoc</DataField>
+        </Field>
+        <Field Name="Payment_Lines1_No_">
+          <DataField>Payment_Lines1_No_</DataField>
+        </Field>
+        <Field Name="Payment_Lines1_Line_No_">
+          <DataField>Payment_Lines1_Line_No_</DataField>
+        </Field>
+        <Field Name="Customer_No_">
+          <DataField>Customer_No_</DataField>
+        </Field>
+        <Field Name="FORMAT_PostingDate_0_4_">
+          <DataField>FORMAT_PostingDate_0_4_</DataField>
+        </Field>
+        <Field Name="FooterLineContact">
+          <DataField>FooterLineContact</DataField>
+        </Field>
+        <Field Name="Bank_Account_Buffer_Customer_No_">
+          <DataField>Bank_Account_Buffer_Customer_No_</DataField>
+        </Field>
+        <Field Name="Bank_Account_Buffer_Bank_Branch_No_">
+          <DataField>Bank_Account_Buffer_Bank_Branch_No_</DataField>
+        </Field>
+        <Field Name="Bank_Account_Buffer_Agency_Code">
+          <DataField>Bank_Account_Buffer_Agency_Code</DataField>
+        </Field>
+        <Field Name="Bank_Account_Buffer_Bank_Account_No_">
+          <DataField>Bank_Account_Buffer_Bank_Account_No_</DataField>
+        </Field>
+        <Field Name="Payment_Lines1___No__">
+          <DataField>Payment_Lines1___No__</DataField>
+        </Field>
+        <Field Name="PaymtHeader__Bank_Account_No__">
+          <DataField>PaymtHeader__Bank_Account_No__</DataField>
+        </Field>
+        <Field Name="PaymtHeader__Agency_Code_">
+          <DataField>PaymtHeader__Agency_Code_</DataField>
+        </Field>
+        <Field Name="CustAddr_7_">
+          <DataField>CustAddr_7_</DataField>
+        </Field>
+        <Field Name="PaymtHeader__Bank_Branch_No__">
+          <DataField>PaymtHeader__Bank_Branch_No__</DataField>
+        </Field>
+        <Field Name="CustAddr_6_">
+          <DataField>CustAddr_6_</DataField>
+        </Field>
+        <Field Name="CompanyInformation__VAT_Registration_No__">
+          <DataField>CompanyInformation__VAT_Registration_No__</DataField>
+        </Field>
+        <Field Name="CustAddr_5_">
+          <DataField>CustAddr_5_</DataField>
+        </Field>
+        <Field Name="CompanyInformation__Fax_No__">
+          <DataField>CompanyInformation__Fax_No__</DataField>
+        </Field>
+        <Field Name="CustAddr_4_">
+          <DataField>CustAddr_4_</DataField>
+        </Field>
+        <Field Name="CompanyInformation__Phone_No__">
+          <DataField>CompanyInformation__Phone_No__</DataField>
+        </Field>
+        <Field Name="CustAddr_3_">
+          <DataField>CustAddr_3_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_6_">
+          <DataField>CompanyAddr_6_</DataField>
+        </Field>
+        <Field Name="CustAddr_2_">
+          <DataField>CustAddr_2_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_5_">
+          <DataField>CompanyAddr_5_</DataField>
+        </Field>
+        <Field Name="CustAddr_1_">
+          <DataField>CustAddr_1_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_4_">
+          <DataField>CompanyAddr_4_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_3_">
+          <DataField>CompanyAddr_3_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_2_">
+          <DataField>CompanyAddr_2_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_1_">
+          <DataField>CompanyAddr_1_</DataField>
+        </Field>
+        <Field Name="STRSUBSTNO__Page__1__FORMAT_CurrReport_PAGENO__">
+          <DataField>STRSUBSTNO__Page__1__FORMAT_CurrReport_PAGENO__</DataField>
+        </Field>
+        <Field Name="STRSUBSTNO_Text003_CopyText_">
+          <DataField>STRSUBSTNO_Text003_CopyText_</DataField>
+        </Field>
+        <Field Name="PrintCurrencyCode">
+          <DataField>PrintCurrencyCode</DataField>
+        </Field>
+        <Field Name="CustomerNO">
+          <DataField>CustomerNO</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="OutputNo">
+          <DataField>OutputNo</DataField>
+        </Field>
+        <Field Name="CopyLoop_Number">
+          <DataField>CopyLoop_Number</DataField>
+        </Field>
+        <Field Name="HeaderText1">
+          <DataField>HeaderText1</DataField>
+        </Field>
+        <Field Name="Payment_Line___No__">
+          <DataField>Payment_Line___No__</DataField>
+        </Field>
+        <Field Name="TotalWithdrawAmount">
+          <DataField>TotalWithdrawAmount</DataField>
+        </Field>
+        <Field Name="TotalWithdrawAmountFormat">
+          <DataField>TotalWithdrawAmountFormat</DataField>
+        </Field>
+        <Field Name="PrintCurrencyCode_Control1120000">
+          <DataField>PrintCurrencyCode_Control1120000</DataField>
+        </Field>
+        <Field Name="ABS_Amount_">
+          <DataField>ABS_Amount_</DataField>
+        </Field>
+        <Field Name="ABS_Amount_Format">
+          <DataField>ABS_Amount_Format</DataField>
+        </Field>
+        <Field Name="Payment_Line__Due_Date_">
+          <DataField>Payment_Line__Due_Date_</DataField>
+        </Field>
+        <Field Name="PostingDate">
+          <DataField>PostingDate</DataField>
+        </Field>
+        <Field Name="Payment_Line__External_Document_No__">
+          <DataField>Payment_Line__External_Document_No__</DataField>
+        </Field>
+        <Field Name="PaymtHeader__Payment_Class_Name_">
+          <DataField>PaymtHeader__Payment_Class_Name_</DataField>
+        </Field>
+        <Field Name="Payment_Line__Document_No__">
+          <DataField>Payment_Line__Document_No__</DataField>
+        </Field>
+        <Field Name="WithdrawAmount">
+          <DataField>WithdrawAmount</DataField>
+        </Field>
+        <Field Name="WithdrawAmountFormat">
+          <DataField>WithdrawAmountFormat</DataField>
+        </Field>
+        <Field Name="PrintCurrencyCode_Control1120019">
+          <DataField>PrintCurrencyCode_Control1120019</DataField>
+        </Field>
+        <Field Name="Payment_Line_Line_No_">
+          <DataField>Payment_Line_Line_No_</DataField>
+        </Field>
+        <Field Name="Payment_Line_Payment_Address_Code">
+          <DataField>Payment_Line_Payment_Address_Code</DataField>
+        </Field>
+        <Field Name="Payment_Line_Account_No_">
+          <DataField>Payment_Line_Account_No_</DataField>
+        </Field>
+        <Field Name="Payment_Line_Bank_Branch_No_">
+          <DataField>Payment_Line_Bank_Branch_No_</DataField>
+        </Field>
+        <Field Name="Payment_Line_Agency_Code">
+          <DataField>Payment_Line_Agency_Code</DataField>
+        </Field>
+        <Field Name="Payment_Line_Bank_Account_No_">
+          <DataField>Payment_Line_Bank_Account_No_</DataField>
+        </Field>
+        <Field Name="Payment_Line_Applies_to_ID">
+          <DataField>Payment_Line_Applies_to_ID</DataField>
+        </Field>
+        <Field Name="Payment_Lines1___No__Caption">
+          <DataField>Payment_Lines1___No__Caption</DataField>
+        </Field>
+        <Field Name="PaymtHeader__Bank_Account_No__Caption">
+          <DataField>PaymtHeader__Bank_Account_No__Caption</DataField>
+        </Field>
+        <Field Name="PaymtHeader__Agency_Code_Caption">
+          <DataField>PaymtHeader__Agency_Code_Caption</DataField>
+        </Field>
+        <Field Name="PaymtHeader__Bank_Branch_No__Caption">
+          <DataField>PaymtHeader__Bank_Branch_No__Caption</DataField>
+        </Field>
+        <Field Name="CompanyInformation__VAT_Registration_No__Caption">
+          <DataField>CompanyInformation__VAT_Registration_No__Caption</DataField>
+        </Field>
+        <Field Name="CompanyInformation__Fax_No__Caption">
+          <DataField>CompanyInformation__Fax_No__Caption</DataField>
+        </Field>
+        <Field Name="CompanyInformation__Phone_No__Caption">
+          <DataField>CompanyInformation__Phone_No__Caption</DataField>
+        </Field>
+        <Field Name="PrintCurrencyCodeCaption">
+          <DataField>PrintCurrencyCodeCaption</DataField>
+        </Field>
+        <Field Name="Withdraw_Notice_AmountCaption">
+          <DataField>Withdraw_Notice_AmountCaption</DataField>
+        </Field>
+        <Field Name="HeaderText2">
+          <DataField>HeaderText2</DataField>
+        </Field>
+        <Field Name="ABS__Remaining_Amount__">
+          <DataField>ABS__Remaining_Amount__</DataField>
+        </Field>
+        <Field Name="ABS__Remaining_Amount__Format">
+          <DataField>ABS__Remaining_Amount__Format</DataField>
+        </Field>
+        <Field Name="PrintCurrencyCode_Control1120060">
+          <DataField>PrintCurrencyCode_Control1120060</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__Currency_Code_">
+          <DataField>Cust__Ledger_Entry__Currency_Code_</DataField>
+        </Field>
+        <Field Name="ABS__Remaining_Amount___Control1120031">
+          <DataField>ABS__Remaining_Amount___Control1120031</DataField>
+        </Field>
+        <Field Name="ABS__Remaining_Amount___Control1120031Format">
+          <DataField>ABS__Remaining_Amount___Control1120031Format</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__Due_Date_">
+          <DataField>Cust__Ledger_Entry__Due_Date_</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__Posting_Date_">
+          <DataField>Cust__Ledger_Entry__Posting_Date_</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__External_Document_No__">
+          <DataField>Cust__Ledger_Entry__External_Document_No__</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry_Description">
+          <DataField>Cust__Ledger_Entry_Description</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__Document_No__">
+          <DataField>Cust__Ledger_Entry__Document_No__</DataField>
+        </Field>
+        <Field Name="Cust__Led_Entry___Entry_No__">
+          <DataField>Cust__Led_Entry___Entry_No__</DataField>
+        </Field>
+        <Field Name="Cust__Led_Entry___Entry_No__Format">
+          <DataField>Cust__Led_Entry___Entry_No__Format</DataField>
+        </Field>
+        <Field Name="ABS__Remaining_Amount___Control1120036">
+          <DataField>ABS__Remaining_Amount___Control1120036</DataField>
+        </Field>
+        <Field Name="ABS__Remaining_Amount___Control1120036Format">
+          <DataField>ABS__Remaining_Amount___Control1120036Format</DataField>
+        </Field>
+        <Field Name="PrintCurrencyCode_Control1120063">
+          <DataField>PrintCurrencyCode_Control1120063</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry_Customer_No_">
+          <DataField>Cust__Ledger_Entry_Customer_No_</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry_Applies_to_ID">
+          <DataField>Cust__Ledger_Entry_Applies_to_ID</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry_DescriptionCaption">
+          <DataField>Cust__Ledger_Entry_DescriptionCaption</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__External_Document_No__Caption">
+          <DataField>Cust__Ledger_Entry__External_Document_No__Caption</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__Posting_Date_Caption">
+          <DataField>Cust__Ledger_Entry__Posting_Date_Caption</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__Due_Date_Caption">
+          <DataField>Cust__Ledger_Entry__Due_Date_Caption</DataField>
+        </Field>
+        <Field Name="ABS__Remaining_Amount___Control1120031Caption">
+          <DataField>ABS__Remaining_Amount___Control1120031Caption</DataField>
+        </Field>
+        <Field Name="Cust__Ledger_Entry__Document_No__Caption">
+          <DataField>Cust__Ledger_Entry__Document_No__Caption</DataField>
+        </Field>
+        <Field Name="ReportCaption">
+          <DataField>ReportCaption</DataField>
+        </Field>
+        <Field Name="ReportCaption_Control1120015">
+          <DataField>ReportCaption_Control1120015</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

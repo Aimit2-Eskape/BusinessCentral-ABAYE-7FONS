@@ -1,0 +1,45 @@
+{
+  "id": "5251072e-973b-4ac4-a494-3c2fb7e5580b",
+  "name": "Data Application",
+  "publisher": "Eskape",
+  "version": "1.0.0.6",
+  "brief": "",
+  "description": "",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+ 
+  "dependencies": [
+    { 
+      "id": "0913c2b2-4d8b-4d10-a16d-59114155288f", 
+       "name": "NaviNegoce", 
+      "publisher": "Eskape", 
+      "version": "1.0.1.258" 
+    },{
+      "id": "12a77f7f-cc9f-4d87-b57b-9939f391b75f",
+      "name": "ESKPriceCalculation",
+      "publisher": "Eskape",
+      "version": "1.0.0.18"
+  }
+    ],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "27.0.0.0",
+  "idRanges": [
+    {
+      "from": 50000,
+       "to": 99999
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "16.0",
+  "features": [
+    "NoImplicitWith","TranslationFile"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "a3156815-cc0c-4d6d-9df6-2309fefe8fce",
+  "name": "Logic Application",
+  "publisher": "Eskape",
+  "version": "1.0.0.6",
+  "brief": "logic application",
+  "description": "logic application",
+  "privacyStatement": "http://www.eskape.fr",
+  "EULA": "http://www.eskape.fr",
+  "help": "http://www.eskape.fr",
+  "url": "http://www.eskape.fr",
+  "logo": "",
+ 
+  "dependencies": [
+     { 
+       "id": "5251072e-973b-4ac4-a494-3c2fb7e5580b",
+        "name": "Data Application",
+        "publisher": "Eskape",
+        "version": "1.0.0.6"
+    }, 
+    { 
+      "id": "0913c2b2-4d8b-4d10-a16d-59114155288f", 
+       "name": "NaviNegoce", 
+      "publisher": "Eskape", 
+      "version": "1.0.1.258" 
+    }, 
+    {
+       "id": "70912191-3c4c-49fc-a1de-bc6ea1ac9da6", 
+      "name": "Intrastat Core",
+      "publisher": "Microsoft", 
+      "version": "27.0.0.0" 
+    },
+    {
+      "id": "12a77f7f-cc9f-4d87-b57b-9939f391b75f",
+      "name": "ESKPriceCalculation",
+      "publisher": "Eskape",
+      "version": "1.0.0.20"
+  },
+    {
+       "id": "1096d1ca-2c0c-4a0e-aa0d-c734021aba2b", 
+      "name": "Intrastat FR",
+      "publisher": "Microsoft", 
+      "version": "27.0.0.0" 
+    }],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "27.0.0.0",
+  "idRanges": [
+    {
+      "from": 50000,
+       "to": 69999
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "16.0",
+  "features": [
+    "NoImplicitWith","TranslationFile"
+  ]
+}
